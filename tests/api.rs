@@ -46,7 +46,12 @@ async fn post_verify(payload: Value) -> (StatusCode, Value) {
 #[tokio::test]
 async fn health_returns_ok() {
     let response = app()
-        .oneshot(Request::builder().uri("/health").body(Body::empty()).unwrap())
+        .oneshot(
+            Request::builder()
+                .uri("/health")
+                .body(Body::empty())
+                .unwrap(),
+        )
         .await
         .unwrap();
     assert_eq!(response.status(), StatusCode::OK);
@@ -58,7 +63,9 @@ async fn health_returns_ok() {
 
 #[tokio::test]
 async fn verify_3_of_5_valid_succeeds() {
-    let sks: Vec<SigningKey> = (1..=5u8).map(|i| SigningKey::from_bytes(&[i; 32])).collect();
+    let sks: Vec<SigningKey> = (1..=5u8)
+        .map(|i| SigningKey::from_bytes(&[i; 32]))
+        .collect();
     let registry: Vec<Value> = sks
         .iter()
         .enumerate()
@@ -84,7 +91,9 @@ async fn verify_3_of_5_valid_succeeds() {
 
 #[tokio::test]
 async fn verify_2_of_5_insufficient() {
-    let sks: Vec<SigningKey> = (1..=5u8).map(|i| SigningKey::from_bytes(&[i; 32])).collect();
+    let sks: Vec<SigningKey> = (1..=5u8)
+        .map(|i| SigningKey::from_bytes(&[i; 32]))
+        .collect();
     let registry: Vec<Value> = sks
         .iter()
         .enumerate()
@@ -164,7 +173,9 @@ async fn verify_empty_signatures_rejected() {
 async fn verify_duplicate_sigs_not_double_counted() {
     // SECURITY: each service pubkey contributes at most ONE valid signature.
     // Reusing a single valid signature 3 times must NOT reach threshold 3.
-    let sks: Vec<SigningKey> = (1..=5u8).map(|i| SigningKey::from_bytes(&[i; 32])).collect();
+    let sks: Vec<SigningKey> = (1..=5u8)
+        .map(|i| SigningKey::from_bytes(&[i; 32]))
+        .collect();
     let registry: Vec<Value> = sks
         .iter()
         .enumerate()
