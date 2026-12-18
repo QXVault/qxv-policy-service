@@ -1,5 +1,12 @@
 /target/
-**/*.rs.bk
 Cargo.lock
+**/*.rs.bk
 .env
 *.pem
+*.key
+*.keystore
+seed-word*
+*secret*
+*private*
+wallet.json
+credentials.json
